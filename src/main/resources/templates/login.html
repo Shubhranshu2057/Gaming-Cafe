@@ -1,0 +1,144 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#09090b">
+    <title>Sign In - Gaming Cafe</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" th:href="@{css/login.css}">
+    <script th:src="@{js/login.js}" defer></script>
+</head>
+<body>
+<div class="ambient ambient-one"></div>
+<div class="ambient ambient-two"></div>
+
+<main class="page">
+    <section class="auth-card" id="authCard">
+
+        <header class="card-header reveal">
+            <a href="#" class="brand" aria-label="Gridline home">
+          <span class="brand-mark">
+            <svg viewBox="0 0 32 32" fill="none">
+              <path d="M7 7H25V25H7V7Z" stroke="currentColor" stroke-width="2"/>
+              <path d="M7 16H25M16 7V25" stroke="currentColor" stroke-width="2"/>
+            </svg>
+          </span>
+                <span>Gaming Cafe</span>
+            </a>
+
+            <div class="header-copy">
+                <h1>Welcome back</h1>
+                <p>Enter your details to access your account.</p>
+            </div>
+        </header>
+
+        <form id="loginForm" novalidate method="post" action="/login">
+
+            <div class="form-group reveal delay-1">
+                <label for="username">Username</label>
+                <input
+                        type="text"
+                        id="username"
+                        name="username"
+                        placeholder="Enter Your Username"
+                        autocomplete="username"
+                        required
+                        aria-describedby="emailError"
+                >
+
+            </div>
+
+            <div class="form-group reveal delay-2">
+                <div class="label-row">
+                    <label for="password">Password</label>
+                    <a href="#" class="text-link">Forgot password?</a>
+                </div>
+
+                <div class="password-wrapper">
+                    <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required
+                            aria-describedby="passwordError"
+                    >
+
+                    <button
+                            type="button"
+                            class="password-toggle"
+                            id="passwordToggle"
+                            aria-label="Show password"
+                            aria-pressed="false"
+                    >
+                        <svg class="eye-open" viewBox="0 0 24 24" fill="none">
+                            <path d="M2 12S5.5 5 12 5s10 7 10 7-3.5 7-10 7S2 12 2 12Z"
+                                  stroke="currentColor" stroke-width="1.7"/>
+                            <circle cx="12" cy="12" r="3"
+                                    stroke="currentColor" stroke-width="1.7"/>
+                        </svg>
+                        <svg class="eye-closed" viewBox="0 0 24 24" fill="none">
+                            <path d="M3 3L21 21M10.6 5.2A10 10 0 0 1 12 5c6.5 0 10 7 10 7a15 15 0 0 1-3 3.7M6.2 6.2C3.5 8 2 12 2 12s3.5 7 10 7c1.5 0 2.8-.3 4-.9"
+                                  stroke="currentColor" stroke-width="1.7"
+                                  stroke-linecap="round"/>
+                        </svg>
+                    </button>
+                </div>
+                <span class="error-message" id="passwordError"></span>
+            </div>
+            <h3 class="error-message" th:text="${message}" id="emailError"></h3>
+            <div class="form-options reveal delay-3">
+                <label class="remember">
+                    <input type="checkbox" name="remember" id="remember">
+                    <span class="custom-checkbox"></span>
+                    Remember me
+                </label>
+            </div>
+
+            <button type="submit" class="submit-button reveal delay-4" id="submitButton">
+                <span class="button-text">Sign in</span>
+                <span class="spinner"></span>
+                <svg class="button-arrow" viewBox="0 0 20 20" fill="none">
+                    <path d="M4 10H16M10 4L16 10L10 16"
+                          stroke="currentColor" stroke-width="1.7"
+                          stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </button>
+
+            <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+
+        </form>
+
+        <div class="divider reveal delay-4">
+            <span></span>
+            <p>OR CONTINUE WITH</p>
+            <span></span>
+        </div>
+
+        <button class="oauth-button reveal delay-4" type="button" id="googleButton">
+            <svg viewBox="0 0 24 24" width="18" height="18">
+                <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.91 3.27-4.73 3.27-8.1Z"/>
+                <path fill="#34A853" d="M12 23c2.97 0 5.46-.99 7.28-2.65l-3.57-2.77c-.99.66-2.25 1.06-3.71 1.06-2.86 0-5.28-1.93-6.15-4.53H2.16v2.84A11 11 0 0 0 12 23Z"/>
+                <path fill="#FBBC05" d="M5.85 14.11a6.6 6.6 0 0 1 0-4.22V7.05H2.16a11 11 0 0 0 0 9.9l3.69-2.84Z"/>
+                <path fill="#EA4335" d="M12 4.36c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45.97 14.97 0 12 0A11 11 0 0 0 2.16 7.05l3.69 2.84c.87-2.6 3.29-4.53 6.15-4.53Z"/>
+            </svg>
+            Continue with Google
+        </button>
+
+        <footer class="card-footer">
+            <p>Don't have an account? <a th:href="signup">Create an account</a></p>
+        </footer>
+
+    </section>
+
+    <p class="page-footer">© 2026 Gaming Cafe Inc. <span>·</span> Secure authentication</p>
+</main>
+</body>
+</html>
